@@ -54,28 +54,48 @@ export function llmsTxt(siteUrl: string): string {
   const en = (k: Parameters<typeof getLocalizedPath>[1]) => absoluteUrl(getLocalizedPath('en', k), siteUrl)
   return `# Vertebra
 
-> Plataforma con IA para administrar propiedades comerciales e industriales: contratos, mantenimientos, facturación y pagos en un solo lugar. / AI-powered platform to manage commercial and industrial properties: contracts, maintenance, billing and payments in one place.
+> Proptech mexicana con una plataforma web para administrar propiedades comerciales e industriales: contratos, mantenimientos, facturación y pagos en un solo lugar, con un asistente de IA llamado Eva. / Mexican proptech with a web platform to manage commercial and industrial properties: contracts, maintenance, billing and payments in one place, with an AI assistant called Eva.
 
-## Español
+- Para quién es: propietarios, administradores e inquilinos de portafolios industriales y comerciales.
+- Origen: nació de la experiencia de gestionar portafolios industriales y comerciales.
+- El nombre se escribe "Vertebra" o "Vértebra".
+- Demo: ${es('agenda')} · WhatsApp: +1 786 620 7272
+
+## Qué hace la plataforma
+
+- Propiedades: unidades y áreas del portafolio, con contratos asociados, pagos de servicios, metraje y documentación.
+- Contratos: ciclo de vida de arrendamiento, compraventa, mantenimiento y otros, con control de vencimientos, ocupación e incrementos.
+- Contable: pagos y cobros, y facturación automatizada.
+- Mantenimiento: solicitudes de usuarios internos y externos, inspecciones periódicas, órdenes de trabajo, cotizaciones y activos.
+- Mantenimiento predictivo y correctivo: Eva revisa los activos cada día y propone órdenes de trabajo e inspecciones antes de que venzan, según historial, kilometraje, horas de uso y fechas de servicio.
+- Métricas y reportes: ocupación, finanzas y mantenimiento en tiempo real.
+- Eva: asistente integrada con respuestas, sugerencias y acceso directo a la información.
+
+## Páginas en español
 
 - [Inicio (markdown)](${absoluteUrl('/es/index.md', siteUrl)}): resumen de Vertebra y páginas clave.
 - [Módulos](${es('modules')}): funcionalidades de la plataforma.
-- [Beneficios](${es('benefits')}): resultados para propietarios y administradores.
-- [IA](${es('ai')}): automatización con inteligencia artificial.
-- [Calculadora ROI](${es('roiCalculator')}): estima tu ahorro.
+- [Beneficios](${es('benefits')}): qué obtiene cada rol (propietario, inquilino, administrador).
+- [IA](${es('ai')}): Eva, la asistente inteligente.
+- [Calculadora ROI](${es('roiCalculator')}): estima el retorno para tu portafolio.
 - [Precios](${es('pricing')})
-- [Nosotros](${es('about')})
-- [Solicita una demo](${es('agenda')})
+- [Nosotros](${es('about')}): historia, fundadores y equipo.
+- [Blog](${es('blog')}): artículos.
+- [Centro de ayuda](${es('helpCenter')})
+- [Contacto](${es('contact')})
 
-## English
+## English pages
 
 - [Home (markdown)](${absoluteUrl('/en/index.md', siteUrl)}): overview and key pages.
-- [Modules](${en('modules')})
-- [Benefits](${en('benefits')})
-- [AI](${en('ai')})
-- [ROI calculator](${en('roiCalculator')})
+- [Modules](${en('modules')}): platform features.
+- [Benefits](${en('benefits')}): value for owners, tenants and administrators.
+- [AI](${en('ai')}): Eva, the AI assistant.
+- [ROI calculator](${en('roiCalculator')}): estimate the return for your portfolio.
 - [Pricing](${en('pricing')})
-- [About](${en('about')})
+- [About](${en('about')}): story, founders and team.
+- [Blog](${en('blog')})
+- [Help center](${en('helpCenter')})
+- [Contact](${en('contact')})
 - [Book a demo](${en('agenda')})
 `
 }

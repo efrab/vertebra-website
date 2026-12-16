@@ -41,20 +41,44 @@ export function organizationSchema(
     '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
     name,
+    alternateName: 'Vértebra',
+    description:
+      'Proptech mexicana con una plataforma de IA para administrar propiedades comerciales e industriales.',
     url: siteUrl,
     logo: {
       '@type': 'ImageObject',
-      url: absoluteUrl('/favicon.svg', siteUrl),
+      url: absoluteUrl('/assets/brand/logo-organization.png', siteUrl),
+      width: 600,
+      height: 512,
     },
-    ...(email && {
-      contactPoint: {
-        '@type': 'ContactPoint',
-        email,
-        contactType: 'customer service',
-        availableLanguage: ['Spanish', 'English'],
-      },
-    }),
+    address: {'@type': 'PostalAddress', addressCountry: 'MX'},
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+1-786-620-7272',
+      ...(email && {email}),
+      contactType: 'sales',
+      availableLanguage: ['Spanish', 'English'],
+    },
     ...(sameAs.length > 0 && {sameAs}),
+  }
+}
+
+export function softwareApplicationSchema(siteUrl: string, locale: Locale): JsonLd {
+  const es = locale === 'es'
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#software`,
+    name: 'Vertebra',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: absoluteUrl(`/${locale}/`, siteUrl),
+    description: es
+      ? 'Software de administración de propiedades comerciales e industriales: contratos, mantenimientos, facturación y pagos en un solo lugar, con asistente de IA.'
+      : 'Property management software for commercial and industrial real estate: contracts, maintenance, billing and payments in one place, with an AI assistant.',
+    featureList: es
+      ? ['Administración de propiedades', 'Contratos', 'Pagos y cobros', 'Facturación', 'Solicitudes de mantenimiento', 'Inspecciones', 'Órdenes de trabajo', 'Cotizaciones', 'Activos', 'Reportes y métricas', 'Asistente de IA Eva']
+      : ['Property management', 'Contracts', 'Payments and collections', 'Invoicing', 'Maintenance requests', 'Inspections', 'Work orders', 'Quotes', 'Assets', 'Reports and dashboards', 'Eva AI assistant'],
+    publisher: {'@id': `${siteUrl}/#organization`},
   }
 }
 
@@ -157,7 +181,7 @@ export function articleSchema(options: {
       name: 'Vertebra',
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/favicon.svg', siteUrl),
+        url: absoluteUrl('/assets/brand/logo-organization.png', siteUrl),
       },
     },
     mainEntityOfPage: {'@id': `${url}#webpage`},
@@ -234,6 +258,7 @@ export function buildPageStructuredData(input: PageStructuredDataInput): JsonLd 
   if (input.includeGlobal) {
     graph.push(organizationSchema(siteUrl, input.siteSettings))
     graph.push(webSiteSchema(siteUrl, input.siteSettings))
+    graph.push(softwareApplicationSchema(siteUrl, input.locale))
   }
 
   graph.push(
