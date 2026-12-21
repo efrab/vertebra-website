@@ -31,13 +31,12 @@ const STATIC_INDEX_KEYS: PathnameKey[] = [
   'agenda',
   'contact',
   'pricing',
+  'roiCalculator',
   'welcome',
   'freeTrial',
   'landingContracts',
   'landingServices',
 ]
-
-const BLOG_FIXTURE_SLUGS = ['automatiza-cobranza', 'ia-en-proptech', 'contratos-sin-caos']
 
 function buildAlternates(buildPath: (locale: Locale) => string | null, siteUrl: string) {
   const alternates: SitemapEntry['alternates'] = []
@@ -101,10 +100,6 @@ export function buildSitemapEntries(data: SitemapData | null, siteUrl?: string):
           return slug ? getLocalizedPath(locale, 'blogPost', slug) : null
         }, origin, item.publishedAt || item._updatedAt),
       )
-    }
-  } else {
-    for (const slug of BLOG_FIXTURE_SLUGS) {
-      add(entryForPaths((locale) => getLocalizedPath(locale, 'blogPost', slug), origin))
     }
   }
 

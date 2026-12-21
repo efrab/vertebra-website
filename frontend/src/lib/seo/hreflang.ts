@@ -97,7 +97,7 @@ export function buildCanonicalUrl(options: {
 
 /** Open Graph locale codes (language_TERRITORY). */
 export function ogLocale(locale: Locale): string {
-  return locale === 'es' ? 'es_PE' : 'en_US'
+  return locale === 'es' ? 'es_MX' : 'en_US'
 }
 
 export function ogLocaleAlternates(locale: Locale): string[] {

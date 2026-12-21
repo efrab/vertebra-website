@@ -1,5 +1,5 @@
 ---
-import {isLocale, resolveRoute} from '../../i18n/routes'
+import {getLocalizedPath, isLocale, resolveRoute} from '../../i18n/routes'
 import HomePage from '../../views/HomePage.astro'
 import MarketingPage from '../../views/MarketingPage.astro'
 import BlogPage from '../../views/BlogPage.astro'
@@ -18,12 +18,12 @@ const segments = (path || '')
 
 const route = resolveRoute(locale, segments)
 
-if (route.kind === 'notFound') {
-  return new Response(null, {status: 404, statusText: 'Not Found'})
+if (segments.length === 1 && segments[0] === 'calculadora-roi') {
+  return Astro.redirect(getLocalizedPath(locale, 'roiCalculator'), 301)
 }
 
-if (route.kind === 'roiCalculator') {
-  return Astro.redirect(`/${locale}/roi-calculator`)
+if (route.kind === 'notFound') {
+  return new Response(null, {status: 404, statusText: 'Not Found'})
 }
 
 const marketingKeys = [
