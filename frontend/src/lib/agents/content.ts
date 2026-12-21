@@ -80,7 +80,6 @@ export function llmsTxt(siteUrl: string): string {
 - [Calculadora ROI](${es('roiCalculator')}): estima el retorno para tu portafolio.
 - [Precios](${es('pricing')})
 - [Nosotros](${es('about')}): historia, fundadores y equipo.
-- [Blog](${es('blog')}): artículos.
 - [Centro de ayuda](${es('helpCenter')})
 - [Contacto](${es('contact')})
 
@@ -93,7 +92,6 @@ export function llmsTxt(siteUrl: string): string {
 - [ROI calculator](${en('roiCalculator')}): estimate the return for your portfolio.
 - [Pricing](${en('pricing')})
 - [About](${en('about')}): story, founders and team.
-- [Blog](${en('blog')})
 - [Help center](${en('helpCenter')})
 - [Contact](${en('contact')})
 - [Book a demo](${en('agenda')})

@@ -90,15 +90,7 @@ export function webSiteSchema(siteUrl: string, settings?: SiteSettings | null): 
     name,
     url: siteUrl,
     publisher: {'@id': `${siteUrl}/#organization`},
-    inLanguage: ['es-PE', 'en-US'],
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/{locale}/insights?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    inLanguage: ['es-MX', 'en-US'],
   }
 }
 
@@ -118,7 +110,7 @@ export function webPageSchema(options: {
     url,
     name,
     ...(description && {description}),
-    inLanguage: locale === 'es' ? 'es-PE' : 'en-US',
+    inLanguage: locale === 'es' ? 'es-MX' : 'en-US',
     isPartOf: {'@id': `${siteUrl}/#website`},
     ...(datePublished && {datePublished}),
     ...(dateModified && {dateModified}),
@@ -172,7 +164,7 @@ export function articleSchema(options: {
     ...(image && {image}),
     ...(datePublished && {datePublished}),
     ...(dateModified && {dateModified}),
-    inLanguage: locale === 'es' ? 'es-PE' : 'en-US',
+    inLanguage: locale === 'es' ? 'es-MX' : 'en-US',
     author: authorName
       ? {'@type': 'Person', name: authorName}
       : {'@type': 'Organization', name: 'Vertebra'},
@@ -206,7 +198,7 @@ export function serviceSchema(options: {
     provider: {'@id': `${siteUrl}/#organization`},
     areaServed: {
       '@type': 'Place',
-      name: locale === 'es' ? 'Perú y LATAM' : 'Peru and LATAM',
+      name: locale === 'es' ? 'México y Latinoamérica' : 'Mexico and Latin America',
     },
     url,
   }

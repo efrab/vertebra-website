@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import type {Locale} from '../../i18n/routes'
+import {getLocalizedPath, type Locale} from '../../i18n/routes'
+import {singletonBreadcrumbs} from '../../lib/seo/breadcrumbs'
 import {loadQuery} from '../../lib/sanity/loadQuery'
 import {roiCalculatorPageQuery} from '../../lib/sanity/queries/pages'
 import {
@@ -29,6 +30,12 @@ try {
 const c = mergeRoiCalculatorCopy(locale, sanityPage)
 const title = c.seo?.metaTitle || c.title
 const description = c.seo?.metaDescription || c.description
+
+const breadcrumbs = singletonBreadcrumbs(
+  locale,
+  locale === 'es' ? 'Calculadora de ROI' : 'ROI calculator',
+  getLocalizedPath(locale, 'roiCalculator'),
+)
 
 const discount = c.annualDiscountPercent
 const annualButtonLabel = `${c.annualButton} −${discount}%`
@@ -72,7 +79,7 @@ const runtimeConfig = {
 }
 ---
 
-<Layout locale={locale} title={title} description={description} routeKey="roiCalculator">
+<Layout locale={locale} title={title} description={description} routeKey="roiCalculator" breadcrumbs={breadcrumbs}>
   <section class="header-interna-component" data-wf--header-interna-component--variant="base">
     <div class="header-interna_content" data-vf-reveal="30">
       <img

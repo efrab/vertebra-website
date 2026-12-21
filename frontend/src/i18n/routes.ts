@@ -28,7 +28,7 @@ export const pathnames = {
   },
   landingServices: {es: 'landing-servicios', en: 'landing-services'},
   thankYou: {es: 'gracias', en: 'thank-you'},
-  roiCalculator: {es: 'calculadora-roi', en: 'roi-calculator'},
+  roiCalculator: {es: 'roi-calculator', en: 'roi-calculator'},
 } as const
 
 export type PathnameKey = keyof typeof pathnames
