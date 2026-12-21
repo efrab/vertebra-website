@@ -1,4 +1,6 @@
 ---
+import TextLink from '../../components/ui/TextLink.astro'
+
 interface Post {
   slug: string
   title: string
@@ -12,9 +14,11 @@ interface Post {
 interface Props {
   heading?: string
   posts: Post[]
+  emptyMessage?: string
+  emptyCta?: {label: string; href: string}
 }
 
-const {heading, posts} = Astro.props
+const {heading, posts, emptyMessage, emptyCta} = Astro.props
 const WF = '/assets/webflow/images'
 ---
 
@@ -37,6 +41,14 @@ const WF = '/assets/webflow/images'
                     {heading}
                   </h2>
                 </div>
+              </div>
+            )
+          }
+          {
+            posts.length === 0 && emptyMessage && (
+              <div class="mx-auto flex max-w-xl flex-col items-center gap-4 text-center">
+                <p class="text-size-medium">{emptyMessage}</p>
+                {emptyCta && <TextLink href={emptyCta.href}>{emptyCta.label}</TextLink>}
               </div>
             )
           }

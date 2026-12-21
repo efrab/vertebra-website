@@ -26,6 +26,10 @@ if (route.kind === 'notFound') {
   return new Response(null, {status: 404, statusText: 'Not Found'})
 }
 
+if (route.kind === 'blogPost') {
+  return Astro.redirect(getLocalizedPath(locale, 'blog'), 302)
+}
+
 const marketingKeys = [
   'modules',
   'benefits',
@@ -51,7 +55,6 @@ const isMarketing = (marketingKeys as readonly string[]).includes(route.kind)
 
 {route.kind === 'home' && <HomePage locale={locale} />}
 {route.kind === 'blog' && <BlogPage locale={locale} />}
-{route.kind === 'blogPost' && <BlogPage locale={locale} slug={route.slug} />}
 {
   isMarketing && (
     <MarketingPage locale={locale} routeKey={route.kind as MarketingKey} />

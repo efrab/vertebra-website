@@ -25,7 +25,6 @@ const STATIC_INDEX_KEYS: PathnameKey[] = [
   'benefits',
   'ai',
   'about',
-  'blog',
   'helpCenter',
   'howCanWeHelp',
   'agenda',
